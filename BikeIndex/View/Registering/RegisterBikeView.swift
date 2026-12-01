@@ -20,6 +20,8 @@ struct RegisterBikeView: View {
 
     /// Used for serial\_page link
     @State var showSerialsPage = false
+    /// Confirmation dialog before deleting a pending photo
+    @State var showDeleteConfirmation = false
     @Binding var path: NavigationPath
     /// Change behavior depending if this is your own bike or stolen, etc
     @State var mode: RegisterMode
@@ -379,6 +381,19 @@ struct RegisterBikeView: View {
                 }
                 .disabled(!client.userCanRegisterBikes && viewModel.requiredFieldsNotMet)
             }
+            .alert(
+                "Delete Photo",
+                isPresented: $showDeleteConfirmation,
+                actions: {
+                    Button("Delete", role: .destructive) {
+                        viewModel.clearPhoto()
+                    }
+                    Button("Cancel", role: .cancel) {}
+                },
+                message: {
+                    Text("Are you sure you want to delete this photo?")
+                }
+            )
             .onChange(
                 of: focus, initial: false,
                 { _, newValue in
@@ -458,10 +473,9 @@ struct RegisterBikeView: View {
         }
     }
 
-    // TODO: Add confirmation alert first
     var deleteButton: some View {
         Button {
-            viewModel.imageState = .empty
+            showDeleteConfirmation = true
         } label: {
             Image(systemName: "xmark.circle.fill")
                 .imageScale(.large)

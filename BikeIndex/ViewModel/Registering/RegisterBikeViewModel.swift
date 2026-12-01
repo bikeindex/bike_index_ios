@@ -91,6 +91,13 @@ extension RegisterBikeView {
 
         var imageState: ImageState = .empty
 
+        /// Reset all photo-related state so the user can re-select a photo.
+        func clearPhoto() {
+            imageState = .empty
+            photosPickerItem = nil
+            cameraPhoto = nil
+        }
+
         /// Required fields include
         /// 1. serialNumber not empty || missingSerialNumber == true
         /// 2. manufacturer not empty
