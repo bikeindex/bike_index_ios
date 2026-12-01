@@ -72,6 +72,7 @@ extension MainContentPage {
             } catch {
                 // Already notified Honeybadger in fetchProfile or fetchBikes
                 Logger.model.error("Failed to user info: \(error)")
+                Haptics.error()
                 lastError = error
                 showError = true
                 fetching = false

@@ -256,6 +256,7 @@ extension RegisterBikeView {
                     }
 
                     try? modelContext.save()
+                    Haptics.success()
                     self.output = AddBikeOutput(
                         show: true,
                         actions: {
@@ -272,6 +273,7 @@ extension RegisterBikeView {
                     "Failed to register bike with failure \(String(reflecting: failure)), response \(String(reflecting: response))"
                 )
 
+                Haptics.error()
                 self.output = AddBikeOutput(
                     show: true,
                     actions: {
