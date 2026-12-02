@@ -347,6 +347,7 @@ struct RegisterBikeView: View {
                 // MARK: Save
                 Section {
                     Button {
+                        Haptics.light()
                         Task {
                             await viewModel.registerBike(
                                 mode: mode,
@@ -386,6 +387,7 @@ struct RegisterBikeView: View {
                 isPresented: $showDeleteConfirmation,
                 actions: {
                     Button("Delete", role: .destructive) {
+                        Haptics.light()
                         viewModel.clearPhoto()
                     }
                     Button("Cancel", role: .cancel) {}
