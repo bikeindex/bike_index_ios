@@ -171,6 +171,7 @@ typealias QueryItemTuple = (name: String, value: String)
                         Logger.api.error(
                             "Client.\(#function) failed to restore session, \(failure, privacy: .public)"
                         )
+                        Haptics.warning()
                         self.invalidateAuth()
                     }
                 }
@@ -288,6 +289,7 @@ typealias QueryItemTuple = (name: String, value: String)
             return false
         }
 
+        Haptics.success()
         return true
     }
 

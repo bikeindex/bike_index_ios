@@ -105,8 +105,10 @@ struct QRCodeCaptureView: View {
             Logger.camera.info(
                 "[QRCodeCaptureView.didScan] persist success: \(persistedSticker.id)"
             )
+            Haptics.success()
             stickerRouter.scanUniversalLink(persistedSticker)
         } catch {
+            Haptics.warning()
             Honeybadger.notify(error: error, qrSticker: code)
             Logger.deeplinks.error(
                 "[QRCodeCaptureView.didScan] persist failed: \(code, privacy: .public)"

@@ -74,6 +74,7 @@ extension MainContentPage {
                         (sortOrder == .forward ? "arrow.up" : "arrow.down")
                     Button {
                         sortOrder.toggle()
+                        Haptics.selectionChanged()
                     } label: {
                         let systemImage = activeSortIndicator
                         Label("Sort order:", systemImage: systemImage)
@@ -90,6 +91,7 @@ extension MainContentPage {
                         Button {
                             groupMode = option
                             sortOrder = ViewModel.GroupMode.lastKnownSortOrder
+                            Haptics.selectionChanged()
                         } label: {
                             if selected {
                                 Label(option.displayName, systemImage: "checkmark")

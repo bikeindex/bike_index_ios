@@ -82,8 +82,10 @@ struct BikeIndexApp: App {
             let persistedSticker = try scannedBikesViewModel.persist(
                 context: sharedModelContainer.mainContext,
                 sticker: scannedBike)
+            Haptics.success()
             qrStickerRouter.scanUniversalLink(persistedSticker)
         } catch {
+            Haptics.warning()
             Logger.deeplinks.error(
                 "Failed to scan QR sticker from deeplink code \(scannedBike.sticker, privacy: .auto)"
             )
